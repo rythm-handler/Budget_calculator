@@ -1,30 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BUDGET ANALYSIS</title>
-        <!-- talwindcss -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUDGET ANALYSIS</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <nav>
-        <div class="flex justify-between item-center bg-[#005e7b] text-white p-2">
-            <!-- right -->
-            <div id="u_n">
-                <h1 class="font-semibold mx-5">Welcome User</h1>
-            </div>
-            <!-- left -->
-            <div>
-                <button onclick="logOut()" class="border border-2 border-red-400 rounded-lg font-semibold text-white hover:bg-red-700 p-2">Logout</button>
-            </div>
-        </div>
-    </nav>
-    
-    <div class="flex item-center justify-center p-3 font-bold text-4xl text-[#004054]">
-        <h1>BUDGET ANALYSIS</h1>
+<body class="bg-gray-100">
+  <!-- Navbar -->
+  <nav>
+    <div class="flex justify-between items-center bg-[#005e7b] text-white p-2">
+      <!-- right -->
+      <div id="u_n" class="font-semibold mx-5">
+        Welcome User
+      </div>
+      <!-- left -->
+      <div>
+        <button onclick="logOut()" 
+          class="border border-2 border-red-400 rounded-lg font-semibold text-white hover:bg-red-700 p-2">
+          Logout
+        </button>
+      </div>
     </div>
+  </nav>
 
-    <script src="./script.js"></script>
+  <!-- Title -->
+  <div class="flex items-center justify-center p-3 font-bold text-3xl text-[#004054]">
+    <h1>BUDGET ANALYSIS</h1>
+  </div>
+
+  <!-- Input Section -->
+  <div class="max-w-xl mx-auto bg-white p-5 rounded-xl shadow-md">
+    <h2 class="text-xl font-semibold text-[#004054] mb-3">Add Transaction</h2>
+    <div class="mb-3">
+      <input id="amount" type="number" placeholder="Enter Amount" 
+        class="w-full p-2 border rounded-lg">
+    </div>
+    <div class="mb-3">
+      <select id="type" class="w-full p-2 border rounded-lg">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+    <button onclick="addTransaction()" 
+      class="bg-[#005e7b] text-white px-4 py-2 rounded-lg w-full hover:bg-[#004054]">
+      Add
+    </button>
+  </div>
+
+  <!-- Summary Section -->
+  <div class="max-w-xl mx-auto mt-5 bg-white p-5 rounded-xl shadow-md">
+    <h2 class="text-xl font-semibold text-[#004054] mb-3">Summary</h2>
+    <p id="income" class="text-green-600 font-bold">Total Income: ₹0</p>
+    <p id="expense" class="text-red-600 font-bold">Total Expense: ₹0</p>
+    <p id="balance" class="text-blue-600 font-bold">Balance: ₹0</p>
+  </div>
+
+<!-- clear -->
+ <div class="flex justify-center p-3" >
+    <button onclick="ClearAmount()" class="border border-2 p-2 rounded-lg bg-red-700 text-white">CLEAR</button>
+ </div>
+
+  <!-- Table -->
+  <div class="max-w-xl mx-auto mt-5 bg-white p-5 rounded-xl shadow-md">
+    <h2 class="text-xl font-semibold text-[#004054] mb-3">Transactions</h2>
+    <table class="w-full border">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="p-2 border">Type</th>
+          <th class="p-2 border">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="transactionList"></tbody>
+    </table>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
 </html>
